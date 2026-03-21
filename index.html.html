@@ -17,7 +17,7 @@
         body {
             background-color: var(--blanco);
             color: var(--azul);
-            font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+            font-family: 'Arial', sans-serif;
             display: flex;
             justify-content: center;
             padding: 20px;
@@ -33,12 +33,9 @@
             box-shadow: 10px 10px 0px var(--rosa);
         }
 
-        h1 {
-            color: var(--rosa);
-            text-align: center;
-            font-size: 2.5rem;
-            text-shadow: 2px 2px var(--amarillo);
-        }
+        h1 { color: var(--rosa); text-align: center; text-shadow: 2px 2px var(--amarillo); }
+
+        .pregunta-bloque { margin-bottom: 30px; }
 
         .pregunta-titulo {
             background-color: var(--amarillo);
@@ -46,33 +43,24 @@
             padding: 10px;
             border-radius: 10px;
             font-weight: bold;
-            margin-bottom: 15px;
-            display: inline-block;
             border: 2px solid var(--morado);
+            display: block;
+            margin-bottom: 10px;
         }
 
         .opcion {
             display: block;
-            margin: 10px 0;
-            padding: 12px;
+            margin: 8px 0;
+            padding: 10px;
             border: 2px solid var(--azul);
             border-radius: 15px;
             cursor: pointer;
-            transition: 0.3s;
             color: var(--rosa);
             font-weight: bold;
+            transition: 0.3s;
         }
 
-        .opcion:hover {
-            background-color: var(--rosa);
-            color: var(--blanco);
-            transform: scale(1.02);
-        }
-
-        input[type="radio"] {
-            margin-right: 10px;
-            accent-color: var(--morado);
-        }
+        .opcion:hover { background-color: var(--rosa); color: white; }
 
         button {
             width: 100%;
@@ -84,94 +72,76 @@
             border-radius: 50px;
             cursor: pointer;
             margin-top: 20px;
-            transition: 0.3s;
         }
 
-        button:hover {
-            background-color: var(--rosa);
-            letter-spacing: 2px;
-        }
-
-        #resultado {
-            display: none;
-            text-align: center;
-            animation: bounceIn 0.8s;
-        }
-
-        .animal-img {
-            width: 100%;
-            max-width: 300px;
-            height: auto;
-            border-radius: 20px;
-            border: 4px solid var(--morado);
-            margin: 20px 0;
-        }
-
-        @keyframes bounceIn {
-            0% { transform: scale(0.1); opacity: 0; }
-            60% { transform: scale(1.2); opacity: 1; }
-            100% { transform: scale(1); }
-        }
+        #resultado { display: none; text-align: center; }
+        .animal-img { width: 100%; max-width: 300px; border-radius: 20px; border: 4px solid var(--morado); margin: 20px 0; }
     </style>
 </head>
 <body>
 
 <div class="container">
     <h1>¿Qué Animal Viral Eres?</h1>
+    
     <form id="quizForm">
-        <div id="preguntas-contenedor"></div>
-        <button type="button" onclick="calcular()">¡DESCUBRIR MI ANIMAL!</button>
+        <div class="pregunta-bloque">
+            <span class="pregunta-titulo">1. ¿Cómo llamarías la atención?</span>
+            <label class="opcion"><input type="radio" name="p0" value="A" required> Haciendo un grito dramático</label>
+            <label class="opcion"><input type="radio" name="p0" value="B"> Siendo muy tierno</label>
+            <label class="opcion"><input type="radio" name="p0" value="C"> Con una mirada de juicio</label>
+            <label class="opcion"><input type="radio" name="p0" value="D"> Robando algo divertido</label>
+            <label class="opcion"><input type="radio" name="p0" value="E"> Dando la mano</label>
+        </div>
+
+        <div class="pregunta-bloque">
+            <span class="pregunta-titulo">2. ¿Dónde prefieres estar?</span>
+            <label class="opcion"><input type="radio" name="p1" value="A"> En la playa</label>
+            <label class="opcion"><input type="radio" name="p1" value="B"> Donde haya gente</label>
+            <label class="opcion"><input type="radio" name="p1" value="C"> En un sitio oscuro</label>
+            <label class="opcion"><input type="radio" name="p1" value="D"> Cerca de comida</label>
+            <label class="opcion"><input type="radio" name="p1" value="E"> Flotando en el agua</label>
+        </div>
+
+        <div class="pregunta-bloque">
+            <span class="pregunta-titulo">3. Si alguien te molesta...</span>
+            <label class="opcion"><input type="radio" name="p2" value="A"> Grito fuerte</label>
+            <label class="opcion"><input type="radio" name="p2" value="B"> Trato de ser su amigo</label>
+            <label class="opcion"><input type="radio" name="p2" value="C"> Lo ignoro</label>
+            <label class="opcion"><input type="radio" name="p2" value="D"> Le escondo sus cosas</label>
+            <label class="opcion"><input type="radio" name="p2" value="E"> Busco un abrazo</label>
+        </div>
+
+        <div class="pregunta-bloque">
+            <span class="pregunta-titulo">4. ¿Comida favorita?</span>
+            <label class="opcion"><input type="radio" name="p3" value="A"> Pescado</label>
+            <label class="opcion"><input type="radio" name="p3" value="B"> ¡Todo!</label>
+            <label class="opcion"><input type="radio" name="p3" value="C"> Atún gourmet</label>
+            <label class="opcion"><input type="radio" name="p3" value="D"> Sobras ricas</label>
+            <label class="opcion"><input type="radio" name="p3" value="E"> Almejas</label>
+        </div>
+
+        <div class="pregunta-bloque">
+            <span class="pregunta-titulo">5. Tus amigos dicen que eres...</span>
+            <label class="opcion"><input type="radio" name="p4" value="A"> El gracioso</label>
+            <label class="opcion"><input type="radio" name="p4" value="B"> El más fiel</label>
+            <label class="opcion"><input type="radio" name="p4" value="C"> El misterioso</label>
+            <label class="opcion"><input type="radio" name="p4" value="D"> El travieso</label>
+            <label class="opcion"><input type="radio" name="p4" value="E"> El cariñoso</label>
+        </div>
+
+        <button type="button" onclick="calcular()">VER RESULTADO</button>
     </form>
 
     <div id="resultado">
         <h2 style="color: var(--azul)">¡Eres un...</h2>
-        <h1 id="animalNombre"></h1>
+        <h1 id="animalNombre" style="color: var(--rosa)"></h1>
         <img id="animalImagen" class="animal-img" src="" alt="Animal">
         <p id="descripcion" style="color: var(--negro); font-size: 1.2rem;"></p>
-        <button onclick="location.reload()" style="font-size: 1rem;">Reiniciar Test</button>
+        <button onclick="location.reload()">Reiniciar</button>
     </div>
 </div>
 
 <script>
-    const preguntas = [
-        "¿Cómo llamarías la atención en redes sociales?",
-        "¿Cuál es tu lugar favorito para estar?",
-        "Si alguien te molesta, tú...",
-        "¿Cuál es tu comida favorita?",
-        "¿Cómo te describen tus amigos?",
-        "¿Qué haces en un día de lluvia?",
-        "¿Cuál es tu súper poder ideal?",
-        "¿Cómo reaccionas ante un abrazo?",
-        "¿Qué objeto no puede faltar en tu cuarto?",
-        "En un apocalipsis zombie, tú..."
-    ];
-
-    const opciones = [
-        ["Haciendo un grito dramático e icónico", "Siendo el más lindo y tierno", "Mirando a la cámara con desprecio", "Robando algo y saliendo corriendo", "Dándole la mano a alguien"],
-        ["La playa o el mar", "Cualquier lugar donde haya gente", "Un rincón oscuro y silencioso", "Cerca de la cocina o el basurero", "Flotando en un río tranquilo"],
-        ["Grito hasta que se asusten", "Muevo la cola y trato de ser su amigo", "Lo ignoro por completo", "Le escondo las llaves de su casa", "Busco refugio con mi grupo"],
-        ["Pescado crudo", "¡Todo lo que sea comestible!", "Atún de lata premium", "Cualquier cosa que encuentre", "Unas ricas almejas"],
-        ["El alma de la fiesta", "El más leal y fiel", "El misterioso e independiente", "El genio del caos", "El pegajoso y cariñoso"],
-        ["¡A nadar se ha dicho!", "Salgo a saltar en los charcos", "Me enrosco y duermo", "Busco qué puedo inspeccionar", "Me quedo abrazado a alguien"],
-        ["Voz que se escucha a kilómetros", "Amabilidad infinita", "Invisibilidad", "Manos súper ágiles", "Paz interior absoluta"],
-        ["¡Me encanta, lo pido a gritos!", "¡Cualquier muestra de amor es gloria!", "Solo si yo quiero y cuando yo quiera", "Aprovecho para revisar tus bolsillos", "No me sueltes nunca, por favor"],
-        ["Un megáfono", "Una pelota de tenis", "Una caja de cartón", "Herramientas o cosas brillantes", "Una almohada gigante"],
-        ["Hago un show para distraerlos", "Ayudo a todos a escapar", "Sobrevivo solo por mi cuenta", "Me hago el líder de la banda", "Me quedo con mi familia unido"]
-    ];
-
-    const contenedor = document.getElementById('preguntas-contenedor');
-    preguntas.forEach((p, i) => {
-        let html = `<div style="margin-bottom:20px;">
-            <div class="pregunta-titulo">${i+1}. ${p}</div>`;
-        ['A','B','C','D','E'].forEach((letra, j) => {
-            html += `<label class="opcion">
-                <input type="radio" name="p${i}" value="${letra}" required> ${opciones[i][j]}
-            </label>`;
-        });
-        html += `</div>`;
-        contenedor.innerHTML += html;
-    });
-
     function calcular() {
         const form = document.getElementById('quizForm');
         const data = new FormData(form);
@@ -179,26 +149,24 @@
         let count = 0;
         for(let v of data.values()){ counts[v]++; count++; }
 
-        if(count < 10) { alert("¡Responde todas!"); return; }
+        if(count < 5) { alert("¡Responde todas las preguntas!"); return; }
 
         let max = Object.keys(counts).reduce((a, b) => counts[a] > counts[b] ? a : b);
         
         const info = {
-            'A': { n: 'León Marino', d: 'Eres el rey del drama y el carisma. ¡Naciste para brillar!', img: 'https://images.unsplash.com/photo-1591485423007-765bde4139ef?q=80&w=500&auto=format&fit=crop' },
-            'B': { n: 'Golden Retriever', d: 'Eres un sol, todo el mundo te ama por tu gran corazón.', img: 'https://images.unsplash.com/photo-1552053831-71594a27632d?q=80&w=500&auto=format&fit=crop' },
-            'C': { n: 'Gato Negro', d: 'Misterioso, elegante y dueño de tu propio destino.', img: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=500&auto=format&fit=crop' },
-            'D': { n: 'Mapache', d: 'Inteligente y travieso. Siempre consigues lo que quieres.', img: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=500&auto=format&fit=crop' },
-            'E': { n: 'Nutria', d: 'Eres pura ternura. Valoras la unión y los abrazos sobre todo.', img: 'https://images.unsplash.com/photo-1544214485-80252189d909?q=80&w=500&auto=format&fit=crop' }
+            'A': { n: 'León Marino', d: '¡Eres puro carisma!', img: 'https://images.unsplash.com/photo-1591485423007-765bde4139ef?w=400' },
+            'B': { n: 'Golden Retriever', d: '¡Eres un sol!', img: 'https://images.unsplash.com/photo-1552053831-71594a27632d?w=400' },
+            'C': { n: 'Gato Negro', d: '¡Eres elegancia pura!', img: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400' },
+            'D': { n: 'Mapache', d: '¡Eres el genio del caos!', img: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=400' },
+            'E': { n: 'Nutria', d: '¡Eres pura ternura!', img: 'https://images.unsplash.com/photo-1544214485-80252189d909?w=400' }
         };
 
         document.getElementById('quizForm').style.display = 'none';
         document.getElementById('resultado').style.display = 'block';
         document.getElementById('animalNombre').innerText = info[max].n;
-        document.getElementById('animalNombre').style.color = 'var(--rosa)';
         document.getElementById('descripcion').innerText = info[max].d;
         document.getElementById('animalImagen').src = info[max].img;
     }
 </script>
-
 </body>
 </html>
